@@ -10,6 +10,11 @@ def main():
     clock = pygame.time.Clock()
     dt: float = 0.0
 
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    
+    Player.containers = (updatable , drawable)
+
     player1 = Player(SCREEN_WIDTH/2 , SCREEN_HEIGHT/2)
 
     while True:
@@ -24,9 +29,15 @@ def main():
 
         screen.fill("black")
 
-        player1.update(dt)
+        for sprite in updatable:
+            sprite.update(dt)
 
-        player1.draw(screen)
+        for sprite in drawable:
+            sprite.draw(screen)
+
+        #player1.update(dt)
+
+        #player1.draw(screen)
 
         pygame.display.flip()
 
